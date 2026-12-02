@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AFD de Horários</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="container">
+      <header class="cabecalho">
+        <p class="eyebrow">Linguagens Formais e Autômatos · Tema 12</p>
+        <h1>Validador de horários</h1>
+        <p class="subtitulo">Um AFD reconhece horários nos formatos 24h e 12h, símbolo por símbolo.</p>
+      </header>
+
+      <section class="painel painel--principal" aria-labelledby="titulo-validador">
+        <div>
+          <p class="rotulo-secao">Entrada</p>
+          <h2 id="titulo-validador">Teste uma palavra da linguagem</h2>
+        </div>
+        <form id="formulario-horario" class="formulario">
+          <label for="horario">Horário</label>
+          <div class="linha-formulario">
+            <input id="horario" name="horario" type="text" autocomplete="off" placeholder="Ex.: 7:30pm" aria-describedby="ajuda">
+            <button type="submit">Validar horário</button>
+          </div>
+          <p id="ajuda" class="texto-ajuda">Use somente dígitos, “:” e, no formato 12h, as letras a, p e m.</p>
+        </form>
+
+        <div class="exemplos" aria-label="Exemplos rápidos">
+          <span>Exemplos:</span>
+          <button type="button" data-exemplo="00:00">00:00</button>
+          <button type="button" data-exemplo="7:30pm">7:30pm</button>
+          <button type="button" data-exemplo="24:00">24:00</button>
+          <button type="button" data-exemplo="12:60pm">12:60pm</button>
+        </div>
+      </section>
+
+      <section class="painel" aria-live="polite" aria-labelledby="titulo-resultado">
+        <div class="cabecalho-resultado">
+          <div>
+            <p class="rotulo-secao">Saída do autômato</p>
+            <h2 id="titulo-resultado">Resultado</h2>
+          </div>
+          <span id="formato" class="badge">Formato não identificado</span>
+        </div>
+        <p id="resultado" class="resultado resultado--neutro">Digite uma palavra para começar</p>
+        <dl class="dados-analise">
+          <div>
+            <dt>Estado final</dt>
+            <dd id="estado-final">q0</dd>
+          </div>
+          <div>
+            <dt>Caminho percorrido</dt>
+            <dd id="caminho" class="caminho">q0</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="grade-informacoes">
+        <article class="painel">
+          <p class="rotulo-secao">Regras</p>
+          <h2>O que o AFD aceita</h2>
+          <ul class="lista-regras">
+            <li><strong>24h:</strong> de <code>00:00</code> a <code>23:59</code>.</li>
+            <li><strong>12h:</strong> hora de <code>1</code> a <code>12</code>, sem zero à esquerda, com sufixo <code>am</code> ou <code>pm</code>.</li>
+            <li><strong>Minutos:</strong> sempre dois dígitos, entre <code>00</code> e <code>59</code>.</li>
+            <li>Símbolos sem transição válida levam ao estado-poço <code>q_erro</code>.</li>
+          </ul>
+        </article>
+        <article class="painel">
+          <p class="rotulo-secao">Modelagem</p>
+          <h2>Estados principais</h2>
+          <ul class="lista-estados">
+            <li><code>q0</code> — estado inicial.</li>
+            <li><code>q_min24_*</code> — leitura de minutos 24h.</li>
+            <li><code>q_min12_*</code> — leitura de minutos 12h.</li>
+            <li><code>q_aceita_24h</code>, <code>q_min_misto_completo</code> e <code>q_aceita_12h</code> — estados finais.</li>
+            <li><code>q_erro</code> — estado-poço.</li>
+          </ul>
+        </article>
+      </section>
+
+      <footer class="rodape">Projeto-base para estudo · AFD explícito em JavaScript puro</footer>
+    </main>
+    <script src="src/validator.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

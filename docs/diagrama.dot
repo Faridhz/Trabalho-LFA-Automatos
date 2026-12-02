@@ -1,0 +1,35 @@
+digraph AFD {
+  rankdir=LR;
+  graph [labelloc="b", label="Transições omitidas vão para q_erro."];
+  node [shape=ellipse];
+  inicio [shape=point];
+  inicio -> q0;
+  q_aceita_24h [peripheries=2];
+  q_min_misto_completo [peripheries=2];
+  q_aceita_12h [peripheries=2];
+  q0 -> q_hora_0 [label="0"];
+  q0 -> q_hora_1 [label="1"];
+  q0 -> q_hora_2 [label="2"];
+  q0 -> q_hora_3_9 [label="3–9"];
+  q_hora_0 -> q_00_09 [label="0–9"];
+  q_hora_2 -> q_20_23 [label="0–3"];
+  q_hora_2 -> q_min12_dezena [label=":"];
+  q_hora_1 -> q_min12_dezena [label=":"];
+  q_hora_1 -> q_10_12 [label="0–2"];
+  q_hora_1 -> q_13_19 [label="3–9"];
+  q_hora_3_9 -> q_min12_dezena [label=":"];
+  q_00_09 -> q_min24_dezena [label=":"];
+  q_20_23 -> q_min24_dezena [label=":"];
+  q_13_19 -> q_min24_dezena [label=":"];
+  q_10_12 -> q_min_misto_dezena [label=":"];
+  q_min24_dezena -> q_min24_unidade [label="0–5"];
+  q_min24_unidade -> q_aceita_24h [label="0–9"];
+  q_min_misto_dezena -> q_min_misto_unidade [label="0–5"];
+  q_min_misto_unidade -> q_min_misto_completo [label="0–9"];
+  q_min_misto_completo -> q_sufixo [label="a, p"];
+  q_min12_dezena -> q_min12_unidade [label="0–5"];
+  q_min12_unidade -> q_min12_completo [label="0–9"];
+  q_min12_completo -> q_sufixo [label="a, p"];
+  q_sufixo -> q_aceita_12h [label="m"];
+  q_erro -> q_erro [label="Σ"];
+}
