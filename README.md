@@ -4,6 +4,16 @@ Aplicação web do Tema 12 de Linguagens Formais e Autômatos. O programa reconh
 
 [**Testar a demonstração no navegador**](https://faridhz.github.io/Trabalho-LFA-Automatos/)
 
+## Demonstração em execução
+
+**Entrada aceita: `7:30pm`.** O autômato reconhece o formato de 12 horas e chega ao estado `q_aceita_12h`.
+
+![Demonstração do AFD aceitando 7:30pm, com o caminho das transições](docs/capturas/afd-horario-aceito.jpg)
+
+**Entrada rejeitada: `24:00`.** A hora está fora do intervalo válido e o autômato chega ao estado `q_erro`.
+
+![Demonstração do AFD rejeitando 24:00, com o caminho até o estado de erro](docs/capturas/afd-horario-rejeitado.jpg)
+
 ## Identificação
 
 - Aluno: Farid Hassan Zareh
