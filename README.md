@@ -2,6 +2,8 @@
 
 Aplicação web do Tema 12 de Linguagens Formais e Autômatos. O programa reconhece horários nos formatos 24h e 12h usando um autômato finito determinístico explícito.
 
+[**Testar a demonstração no navegador**](https://faridhz.github.io/Trabalho-LFA-Automatos/)
+
 ## Identificação
 
 - Aluno: Farid Hassan Zareh
