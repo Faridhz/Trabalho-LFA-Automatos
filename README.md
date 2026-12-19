@@ -4,15 +4,23 @@ Aplicação web do Tema 12 de Linguagens Formais e Autômatos. O programa reconh
 
 [**Testar a demonstração no navegador**](https://faridhz.github.io/Trabalho-LFA-Automatos/)
 
-## Demonstração em execução
+## Simulador interativo
+
+Valide um horário ou escolha um exemplo. A interface destaca o caractere atual, mostra o primeiro erro e permite avançar ou voltar pelo caminho do AFD. O modelo formal permanece em `src/validator.js`.
+
+## Demonstração da nova interface
 
 **Entrada aceita: `7:30pm`.** O autômato reconhece o formato de 12 horas e chega ao estado `q_aceita_12h`.
 
 ![Demonstração do AFD aceitando 7:30pm, com o caminho das transições](docs/capturas/afd-horario-aceito.jpg)
 
-**Entrada rejeitada: `24:00`.** A hora está fora do intervalo válido e o autômato chega ao estado `q_erro`.
+**Entrada rejeitada: `24:00`.** O segundo dígito da hora leva o autômato a `q_erro`; o simulador destaca o caractere que causou a rejeição.
 
 ![Demonstração do AFD rejeitando 24:00, com o caminho até o estado de erro](docs/capturas/afd-horario-rejeitado.jpg)
+
+**No celular:** os painéis ficam empilhados sem perder os controles do passo a passo.
+
+![Simulador de horários em tela de celular](docs/capturas/afd-visao-celular.jpg)
 
 ## Identificação
 
@@ -52,4 +60,4 @@ Não há dependências nem instalação de framework.
 
 Depois de ler `12:00`, o AFD chega a `q_min_misto_completo`, que aceita a entrada como 24h se ela terminar ali. Se ler `a` ou `p`, passa a esperar `m` para aceitar o horário como 12h.
 
-O script executa 9 casos obrigatórios e 20 adicionais. Para cada palavra, ele compara a aceitação e o formato esperado e confere o tamanho do caminho.
+O script executa 29 casos de reconhecimento (9 obrigatórios e 20 adicionais) e 5 verificações de percurso. Ele confere aceitação, formato, estados visitados e a posição do primeiro erro nos percursos selecionados.
