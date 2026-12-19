@@ -1,90 +1,208 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AFD de Horários</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Visualize, caractere por caractere, como um autômato finito determinístico reconhece horários de 12 e 24 horas."
+    />
+    <meta name="theme-color" content="#f4f7fc" />
+    <title>AFD Lab | Validador de horários</title>
+    <link rel="stylesheet" href="styles.css?v=4" />
+    <script defer src="src/validator.js"></script>
+    <script defer src="app.js?v=3"></script>
   </head>
   <body>
-    <main class="container">
-      <header class="cabecalho">
-        <p class="eyebrow">Linguagens Formais e Autômatos · Tema 12</p>
-        <h1>Validador de horários</h1>
-        <p class="subtitulo">Um AFD reconhece horários nos formatos 24h e 12h, símbolo por símbolo.</p>
-      </header>
-
-      <section class="painel painel--principal" aria-labelledby="titulo-validador">
+    <a class="skip" href="#simulador">Pular para o simulador</a>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="#inicio"
+          ><span class="mark" aria-hidden="true"
+            ><svg viewBox="0 0 32 32" fill="none">
+              <path
+                d="M8 22 16 9l8 13"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <circle cx="8" cy="22" r="3" fill="currentColor" />
+              <circle cx="16" cy="9" r="3" fill="currentColor" />
+              <circle cx="24" cy="22" r="3" fill="currentColor" /></svg></span
+          >AFD<span class="brand-light">Lab</span></a
+        >
+        <nav aria-label="Navegação principal">
+          <a href="#simulador">Simulador</a><a href="#modelo">Modelo</a
+          ><a
+            class="repo"
+            href="https://github.com/Faridhz/Trabalho-LFA-Automatos"
+            >GitHub →</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="inicio" class="wrap">
+      <header class="hero">
         <div>
-          <p class="rotulo-secao">Entrada</p>
-          <h2 id="titulo-validador">Teste uma palavra da linguagem</h2>
+          <p class="eyebrow">
+            <span class="signal" aria-hidden="true"></span> PROJETO ACADÊMICO
+            <span class="accent-divider">/</span> TEMA 12
+          </p>
+          <h1>Validador de <em>horários</em></h1>
+          <p class="intro">
+            Acompanhe como um autômato finito determinístico lê cada caractere e
+            decide se um horário é válido.
+          </p>
         </div>
-        <form id="formulario-horario" class="formulario">
-          <label for="horario">Horário</label>
-          <div class="linha-formulario">
-            <input id="horario" name="horario" type="text" autocomplete="off" placeholder="Ex.: 7:30pm" aria-describedby="ajuda">
-            <button type="submit">Validar horário</button>
+      </header>
+      <noscript
+        ><p class="card">
+          Ative o JavaScript para usar o simulador. Você ainda pode consultar o
+          relatório abaixo.
+        </p></noscript
+      >
+      <section class="lab" id="simulador" aria-label="Simulador">
+        <section class="card input-card" aria-labelledby="titulo-entrada">
+          <span class="section-label">01 / ENTRADA</span>
+          <h2 id="titulo-entrada">Teste um horário</h2>
+          <form id="formulario-horario">
+            <label for="horario">Horário a analisar</label>
+            <input
+              id="horario"
+              name="horario"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              maxlength="64"
+              aria-describedby="ajuda"
+              placeholder="Ex.: 7:30pm"
+            />
+            <p id="ajuda" class="hint">
+              Use <code>HH:MM</code> ou um horário com <code>am</code> /
+              <code>pm</code>.
+            </p>
+            <button type="submit" class="primary">
+              Validar horário <span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <div class="sample-area" role="group" aria-label="Exemplos rápidos">
+            <p class="micro">EXEMPLOS RÁPIDOS</p>
+            <button type="button" data-exemplo="00:00">00:00</button
+            ><button type="button" data-exemplo="7:30pm">7:30pm</button
+            ><button type="button" data-exemplo="24:00">24:00</button
+            ><button type="button" data-exemplo="12:60pm">12:60pm</button>
           </div>
-          <p id="ajuda" class="texto-ajuda">Use somente dígitos, “:” e, no formato 12h, as letras a, p e m.</p>
-        </form>
-
-        <div class="exemplos" aria-label="Exemplos rápidos">
-          <span>Exemplos:</span>
-          <button type="button" data-exemplo="00:00">00:00</button>
-          <button type="button" data-exemplo="7:30pm">7:30pm</button>
-          <button type="button" data-exemplo="24:00">24:00</button>
-          <button type="button" data-exemplo="12:60pm">12:60pm</button>
+          <p class="input-note">
+            <span aria-hidden="true">ⓘ</span> O AFD lê exatamente o que você
+            digita, incluindo espaços e letras maiúsculas.
+          </p>
+        </section>
+        <section class="card trace-card" aria-labelledby="titulo-resultado">
+          <div class="section-head">
+            <div>
+              <span class="section-label">02 / EXECUÇÃO</span>
+              <h2 id="titulo-resultado">Caminho do autômato</h2>
+            </div>
+            <span id="formato" class="tag">Sem formato</span>
+          </div>
+          <div id="veredito" class="verdict" role="status">
+            <div id="resultado">Aguardando uma entrada</div>
+            <p id="diagnostico"></p>
+          </div>
+          <div class="tape-wrap">
+            <p class="micro">FITA DE ENTRADA</p>
+            <div id="fita" class="tape" aria-hidden="true"></div>
+          </div>
+          <div class="transition">
+            <p id="passo" class="micro"></p>
+            <div class="edge" aria-hidden="true">
+              <code id="origem"></code><span id="simbolo"></span
+              ><code id="destino"></code>
+            </div>
+            <p
+              id="descricao-passo"
+              class="step-description"
+              aria-live="polite"
+            ></p>
+          </div>
+          <div
+            class="trace-controls"
+            role="group"
+            aria-label="Controles do passo a passo"
+          >
+            <button type="button" id="anterior">← Anterior</button
+            ><button type="button" id="proximo">Próximo →</button
+            ><button type="button" id="ver-final">Ir ao fim</button>
+          </div>
+          <details id="detalhes">
+            <summary>Ver todas as transições</summary>
+            <ol id="lista-transicoes"></ol>
+          </details>
+        </section>
+      </section>
+      <section
+        id="modelo"
+        class="model-section"
+        aria-labelledby="titulo-modelo"
+      >
+        <div class="section-head">
+          <div>
+            <span class="section-label">03 / REFERÊNCIA</span>
+            <h2 id="titulo-modelo">Por trás da simulação</h2>
+          </div>
+        </div>
+        <div class="info-grid">
+          <article class="card mini">
+            <span class="section-label">01 / LINGUAGEM</span>
+            <h3>Formatos aceitos</h3>
+            <ul>
+              <li>
+                <strong>24h:</strong> de <code>00:00</code> a
+                <code>23:59</code>.
+              </li>
+              <li>
+                <strong>12h:</strong> hora de 1 a 12, sem zero à esquerda, com
+                <code>am</code> ou <code>pm</code> em minúsculas.
+              </li>
+              <li>
+                <strong>Minutos:</strong> dois dígitos, de <code>00</code> a
+                <code>59</code>.
+              </li>
+            </ul>
+          </article>
+          <article class="card mini">
+            <span class="section-label">02 / ESTADOS</span>
+            <h3>Como o AFD decide</h3>
+            <p>
+              O percurso parte de <code>q0</code>. Uma transição inválida leva a
+              <code>q_erro</code>. O horário só é aceito se a leitura terminar
+              em um estado final.
+            </p>
+            <p id="metricas" class="metrics"></p>
+          </article>
+          <article class="card mini">
+            <span class="section-label">03 / DOCUMENTAÇÃO</span>
+            <h3>Explore o projeto</h3>
+            <p>
+              Veja a definição formal, a modelagem e os casos de teste do
+              trabalho.
+            </p>
+            <div class="doc-links">
+              <a
+                href="https://github.com/Faridhz/Trabalho-LFA-Automatos/blob/main/docs/relatorio.pdf"
+                >Relatório PDF →</a
+              ><a
+                href="https://github.com/Faridhz/Trabalho-LFA-Automatos/blob/main/docs/diagrama.png"
+                >Diagrama do AFD →</a
+              >
+            </div>
+          </article>
         </div>
       </section>
-
-      <section class="painel" aria-live="polite" aria-labelledby="titulo-resultado">
-        <div class="cabecalho-resultado">
-          <div>
-            <p class="rotulo-secao">Saída do autômato</p>
-            <h2 id="titulo-resultado">Resultado</h2>
-          </div>
-          <span id="formato" class="badge">Formato não identificado</span>
-        </div>
-        <p id="resultado" class="resultado resultado--neutro">Digite uma palavra para começar</p>
-        <dl class="dados-analise">
-          <div>
-            <dt>Estado final</dt>
-            <dd id="estado-final">q0</dd>
-          </div>
-          <div>
-            <dt>Caminho percorrido</dt>
-            <dd id="caminho" class="caminho">q0</dd>
-          </div>
-        </dl>
-      </section>
-
-      <section class="grade-informacoes">
-        <article class="painel">
-          <p class="rotulo-secao">Regras</p>
-          <h2>O que o AFD aceita</h2>
-          <ul class="lista-regras">
-            <li><strong>24h:</strong> de <code>00:00</code> a <code>23:59</code>.</li>
-            <li><strong>12h:</strong> hora de <code>1</code> a <code>12</code>, sem zero à esquerda, com sufixo <code>am</code> ou <code>pm</code>.</li>
-            <li><strong>Minutos:</strong> sempre dois dígitos, entre <code>00</code> e <code>59</code>.</li>
-            <li>Símbolos sem transição válida levam ao estado-poço <code>q_erro</code>.</li>
-          </ul>
-        </article>
-        <article class="painel">
-          <p class="rotulo-secao">Modelagem</p>
-          <h2>Estados principais</h2>
-          <ul class="lista-estados">
-            <li><code>q0</code> — estado inicial.</li>
-            <li><code>q_min24_*</code> — leitura de minutos 24h.</li>
-            <li><code>q_min12_*</code> — leitura de minutos 12h.</li>
-            <li><code>q_aceita_24h</code>, <code>q_min_misto_completo</code> e <code>q_aceita_12h</code> — estados finais.</li>
-            <li><code>q_erro</code> — estado-poço.</li>
-          </ul>
-        </article>
-      </section>
-
-      <footer class="rodape">Projeto-base para estudo · AFD explícito em JavaScript puro</footer>
+      <footer class="footer">
+        <span>AFD Lab · Linguagens Formais e Autômatos</span
+        ><span>Farid Hassan Zareh · JavaScript</span>
+      </footer>
     </main>
-    <script src="src/validator.js"></script>
-    <script src="app.js"></script>
   </body>
 </html>
