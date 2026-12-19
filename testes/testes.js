@@ -12,6 +12,17 @@ const casos = [
   ["7:30PM", null], ["12:00pmm", null], ["abc", null], ["", null], ["7:30xm", null]
 ];
 
+const percursos = [
+  ["7:30pm", ["q0", "q_hora_3_9", "q_min12_dezena", "q_min12_unidade",
+    "q_min12_completo", "q_sufixo", "q_aceita_12h"], -1],
+  ["24:00", ["q0", "q_hora_2", "q_erro", "q_erro", "q_erro", "q_erro"], 2],
+  ["12:60pm", ["q0", "q_hora_1", "q_10_12", "q_min_misto_dezena",
+    "q_erro", "q_erro", "q_erro", "q_erro"], 4],
+  ["7:30p", ["q0", "q_hora_3_9", "q_min12_dezena", "q_min12_unidade",
+    "q_min12_completo", "q_sufixo"], -1],
+  ["🕐", ["q0", "q_erro"], 1]
+];
+
 function executarTestes() {
   let falhas = 0;
   const rotulo = (formato) => formato ? `aceita (${formato})` : "rejeita";
@@ -27,7 +38,17 @@ function executarTestes() {
     console.log(`${status.padEnd(6)} ${JSON.stringify(palavra).padEnd(12)} esperado: ${rotulo(esperado)} | obtido: ${rotulo(formato)}`);
   }
 
-  console.log(`\n${casos.length - falhas}/${casos.length} testes passaram.`);
+  for (const [palavra, esperado, primeiroErro] of percursos) {
+    const { caminho } = reconhecerHorario(palavra);
+    const passou = caminho.length === esperado.length &&
+      caminho.every((estado, i) => estado === esperado[i]) &&
+      caminho.indexOf("q_erro") === primeiroErro;
+    if (!passou) falhas += 1;
+    console.log(`${passou ? "OK" : "FALHA"}     percurso de ${JSON.stringify(palavra)}`);
+  }
+
+  const total = casos.length + percursos.length;
+  console.log(`\n${total - falhas}/${total} testes passaram.`);
   process.exitCode = falhas === 0 ? 0 : 1;
 }
 
